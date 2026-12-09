@@ -24,6 +24,30 @@
           "value": "当调色板大小为正整数 $k$ 时，$P_D(k)/k^n$ 是均匀随机着色不产生单色有向圈的概率。猜想将比较推广到整个闭实区间，并蕴含 Dichromatic Shameful Conjecture 中 $n-1$ 与 $n$ 两点的比较。"
         }
       },
+      "review": {
+        "boundary_cases": "For n ≥ 2 the ray starts at n − 1 ≥ 1. For n = 1 the counting polynomial is X or 0 and the derivative at zero is the removable quotient value. The empty graph has polynomial 1 and x^0 = 1 even at zero. A loop gives zero proper colourings at all positive palette sizes.",
+        "correspondence": {
+          "conclusion": "For any real a and b with n − 1 ≤ a ≤ b, the normalized value at a is at most that at b, including the extended value when n = 1 and a = 0.",
+          "correspondence": "The paper defines properness by the absence of a monochromatic directed cycle, which is equivalent to every fibre inducing an acyclic subdigraph. The indexing q.succ covers exactly the positive palette sizes. Polynomial uniqueness supplies the paper’s P_D, and MonotoneOn supplies the weak comparison on the closed ray.",
+          "definitions": "Digraph.Adj is the ordered arc relation. AcyclicOn forbids every injectively enumerated positive-length directed cycle in the subset. Colouring requires this in each palette fibre. The values at positive palette sizes determine one real polynomial.",
+          "hypotheses": "Take any finite vertex type with decidable equality, any digraph on it, and any real polynomial matching the count of proper colour maps at every positive natural palette size. The closed ray is computed from the actual vertex cardinality.",
+          "reviewer": "site-review-Q8TnlvzZinb0BNwPF7pwcV9vQzKej2JIZWfm0RSiXNY",
+          "scope": "The target formalizes all of Conjecture 2 for finite digraphs, with explicit endpoint conventions. Conjecture 1 is separately numbered in §8.1. Theorem 7 on p. 19 gives a weaker endpoint estimate. The dossier credits TrureTuring for the fixed theorem that addresses Conjecture 2.",
+          "source_statement": "Crew et al., Properties of the Dichromatic Polynomial, arXiv:2611.13273v1, §8.1, Conjecture 2, printed p. 17, with the definition of proper digraph colouring and P_D in §2, printed p. 2."
+        },
+        "dependencies": "The frozen statement imports Mathlib for Digraph, finite cardinality, real polynomials, and order notation. The proof candidate uses eval_dichromaticPolynomial_nat, the counting bridge recorded in the problem archive, before applying normalizedDichromaticPolynomial_monotoneOn from the fixed file.",
+        "domains": "Vertices are finite and arcs are a binary relation on them. Palette labels form Fin (q + 1) for q a natural number. Polynomial coefficients, normalized arguments and the ray threshold are real.",
+        "evidence": {
+          "audit_sha256": "cfa3ed8e2e9f0362597fde9db420b4edec434171aaeb431b4a866be9a3614d92",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2292c1d925368df8bdc8d0c0b3280336d8477b324d41c2dddaa0e29fc2d9276"
+        },
+        "nonvacuity": "Section 2 records the existence of the counting polynomial. Positive integer evaluations form an infinite set and determine it uniquely. Digraphs with empty arc relations give concrete instances with polynomial X^n, including constant 1 at n = 0.",
+        "preparer": "site-publication-2ea12f77aced983eb79e2d6461529dbd38a50c51",
+        "reviewer": "site-review-Q8TnlvzZinb0BNwPF7pwcV9vQzKej2JIZWfm0RSiXNY",
+        "source_sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb",
+        "target_digest": "36e7f61a1946af8726e0be12f67a7d4bd9da7a973a87eff9689e9cb5f140ae52"
+      },
       "source": {
         "authors": [
           "Lila Crew",
@@ -39,7 +63,7 @@
         "revision": "2ea12f77aced983eb79e2d6461529dbd38a50c51",
         "sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36e7f61a1946af8726e0be12f67a7d4bd9da7a973a87eff9689e9cb5f140ae52"
     }
   }
