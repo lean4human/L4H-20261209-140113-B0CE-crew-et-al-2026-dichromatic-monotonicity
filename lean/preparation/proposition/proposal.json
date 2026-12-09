@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D$ be a finite digraph with $n$ vertices.",
+      "id": "finite-digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (D : Digraph V) (p : Polynomial ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two opposite arcs form a directed cycle of length two. The Lean model also allows loops and counts them as directed cycles of length one.",
+      "id": "proper-colouring",
+      "lean_fragment": "∀ (k : ℕ) (v : Fin (k + 1) → V), Function.Injective v → (∀ i, v i ∈ s) →\n    ¬ (∀ i, D.Adj (v i) (v (i + 1)))\n\n/-- A map to palette names whose fibres all induce acyclic digraphs. -/\ndef CrewDichromaticMonotonicity.Colouring {V : Type*} (D : Digraph V) (α : Type*) :=\n  {f : V → α // ∀ a, CrewDichromaticMonotonicity.AcyclicOn D (f ⁻¹' {a})}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its dichromatic polynomial $P_D$ is the unique real polynomial whose value $P_D(k)$, for each positive integer $k$, counts the maps from $V(D)$ to $\\{1,\\ldots,k\\}$ with no monochromatic directed cycle.",
+      "id": "dichromatic-polynomial",
+      "lean_fragment": "(∀ q : ℕ, p.eval (q.succ : ℝ) =\n      (Nat.card (CrewDichromaticMonotonicity.Colouring D (Fin q.succ)) : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $F_D(x)=\\frac{P_D(x)}{x^n}$ is nondecreasing on the real interval $[n-1,\\infty)$.",
+      "id": "closed-ray-monotonicity",
+      "lean_fragment": "MonotoneOn (CrewDichromaticMonotonicity.normalized (Fintype.card V) p)\n      (Set.Ici ((Fintype.card V : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=1$ and $x=0$, take the continuous extension $F_D(0)=P_D^\\prime(0)$.",
+      "id": "order-one-endpoint",
+      "lean_fragment": "if n = 1 ∧ x = 0 then p.derivative.eval 0 else p.eval x / x ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the empty digraph, $F_D$ is identically $1$.",
+      "id": "empty-digraph",
+      "lean_fragment": "else p.eval x / x ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ea12f77aced983eb79e2d6461529dbd38a50c51",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the polynomial by all positive-integer colouring counts and formalizes weak monotonicity between every pair of ordered real arguments in the ray. The fixed TrureTuring citation supplies the all-order theorem with the same continuous endpoint convention.",
+      "credit": "Lila Crew, Benjamin Keller, Katharina Kuehr, Shao Yuan Lin, Megan Ixchel Monroy Rodríguez, and Tabitha Williams posed Conjecture 2 in arXiv:2611.13273v1, §8.1, p. 17. TrureTuring contributors supplied the Lean theorem normalizedDichromaticPolynomial_monotoneOn at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "For a positive integer palette size k, the normalized count is the probability that an independently uniform colour assignment has no monochromatic directed cycle. The conjecture compares the polynomial ratio throughout the closed real ray and yields the endpoint comparison of Conjecture 1 at orders n ≥ 2.",
+      "statement": "Let $D$ be a finite digraph with $n$ vertices. Its dichromatic polynomial $P_D$ is the unique real polynomial whose value $P_D(k)$, for each positive integer $k$, counts the maps from $V(D)$ to $\\{1,\\ldots,k\\}$ with no monochromatic directed cycle. Prove that $F_D(x)=\\frac{P_D(x)}{x^n}$ is nondecreasing on the real interval $[n-1,\\infty)$.\n\nAt $n=1$ and $x=0$, take the continuous extension $F_D(0)=P_D^\\prime(0)$. For the empty digraph, $F_D$ is identically $1$.",
+      "title": "Dichromatic Monotonicity Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化以全部正整数着色计数唯一确定多项式，要求闭实射线上任意有序实数对满足弱单调不等式。固定的 TrureTuring 定理覆盖全部有限阶，并采用同一连续端点约定。",
+      "credit": "Lila Crew、Benjamin Keller、Katharina Kuehr、Shao Yuan Lin、Megan Ixchel Monroy Rodríguez 和 Tabitha Williams 在 arXiv:2611.13273v1 第 8.1 节第 17 页提出猜想 2。TrureTuring 贡献者给出固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中的 Lean 定理 normalizedDichromaticPolynomial_monotoneOn。",
+      "motivation": "调色板大小为正整数 k 时，归一化计数等于独立均匀分配颜色后不产生单色有向圈的概率。猜想比较整条闭实射线上的多项式比值，并在 n ≥ 2 时推出同节猜想 1 的端点比较。",
+      "statement": "设 $D$ 是有 $n$ 个顶点的有限有向图。其二色多项式 $P_D$ 是唯一满足以下条件的实系数多项式：对每个正整数 $k$，$P_D(k)$ 等于从 $V(D)$ 到 $\\{1,\\ldots,k\\}$ 且不产生单色有向圈的映射数。证明 $F_D(x)=\\frac{P_D(x)}{x^n}$ 在实区间 $[n-1,\\infty)$ 上单调不减。\n\n当 $n=1$ 且 $x=0$ 时，取连续延拓值 $F_D(0)=P_D^\\prime(0)$。对空有向图，$F_D$ 恒为 $1$。",
+      "title": "二色多项式单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-140113-B0CE-crew-et-al-2026-dichromatic-monotonicity",
+  "review_scope": {
+    "boundary_cases": "For n ≥ 2 the ray starts at n − 1 ≥ 1. For n = 1 the counting polynomial is X or 0 and the derivative at zero is the removable quotient value. The empty graph has polynomial 1 and x^0 = 1 even at zero. A loop gives zero proper colourings at all positive palette sizes.",
+    "correspondence": {
+      "conclusion": "For any real a and b with n − 1 ≤ a ≤ b, the normalized value at a is at most that at b, including the extended value when n = 1 and a = 0.",
+      "correspondence": "The paper defines properness by the absence of a monochromatic directed cycle, which is equivalent to every fibre inducing an acyclic subdigraph. The indexing q.succ covers exactly the positive palette sizes. Polynomial uniqueness supplies the paper’s P_D, and MonotoneOn supplies the weak comparison on the closed ray.",
+      "definitions": "Digraph.Adj is the ordered arc relation. AcyclicOn forbids every injectively enumerated positive-length directed cycle in the subset. Colouring requires this in each palette fibre. The values at positive palette sizes determine one real polynomial.",
+      "hypotheses": "Take any finite vertex type with decidable equality, any digraph on it, and any real polynomial matching the count of proper colour maps at every positive natural palette size. The closed ray is computed from the actual vertex cardinality.",
+      "reviewer": "site-review-Q8TnlvzZinb0BNwPF7pwcV9vQzKej2JIZWfm0RSiXNY",
+      "scope": "The target formalizes all of Conjecture 2 for finite digraphs, with explicit endpoint conventions. Conjecture 1 is separately numbered in §8.1. Theorem 7 on p. 19 gives a weaker endpoint estimate. The dossier credits TrureTuring for the fixed theorem that addresses Conjecture 2.",
+      "source_statement": "Crew et al., Properties of the Dichromatic Polynomial, arXiv:2611.13273v1, §8.1, Conjecture 2, printed p. 17, with the definition of proper digraph colouring and P_D in §2, printed p. 2."
+    },
+    "dependencies": "The frozen statement imports Mathlib for Digraph, finite cardinality, real polynomials, and order notation. The proof candidate uses eval_dichromaticPolynomial_nat, the counting bridge recorded in the problem archive, before applying normalizedDichromaticPolynomial_monotoneOn from the fixed file.",
+    "domains": "Vertices are finite and arcs are a binary relation on them. Palette labels form Fin (q + 1) for q a natural number. Polynomial coefficients, normalized arguments and the ray threshold are real.",
+    "nonvacuity": "Section 2 records the existence of the counting polynomial. Positive integer evaluations form an infinite set and determine it uniquely. Digraphs with empty arc relations give concrete instances with polynomial X^n, including constant 1 at n = 0.",
+    "preparer": "site-publication-2ea12f77aced983eb79e2d6461529dbd38a50c51",
+    "reviewer": "site-review-Q8TnlvzZinb0BNwPF7pwcV9vQzKej2JIZWfm0RSiXNY",
+    "source_sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb",
+    "target_digest": "36e7f61a1946af8726e0be12f67a7d4bd9da7a973a87eff9689e9cb5f140ae52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lila Crew",
+      "Benjamin Keller",
+      "Katharina Kuehr",
+      "Shao Yuan Lin",
+      "Megan Ixchel Monroy Rodríguez",
+      "Tabitha Williams"
+    ],
+    "locator": "Section 8.1, Conjecture 2 (Dichromatic Monotonicity Conjecture), printed p. 17.",
+    "path": "README.md",
+    "prior_credit": "Crew, Keller, Kuehr, Lin, Monroy Rodríguez, and Williams posed Conjecture 2 in arXiv:2611.13273v1. TrureTuring contributors proved the full weak monotonicity statement in normalizedDichromaticPolynomial_monotoneOn, with the continuous extension at order one.",
+    "revision": "2ea12f77aced983eb79e2d6461529dbd38a50c51",
+    "sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb"
+  },
+  "source_digest": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb",
+  "sources": {
+    "README.md": {
+      "sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical\n\n/-- The induced digraph on the set has no directed cycle of positive length. -/\ndef CrewDichromaticMonotonicity.AcyclicOn {V : Type*} (D : Digraph V)\n    (s : Set V) : Prop :=\n  ∀ (k : ℕ) (v : Fin (k + 1) → V), Function.Injective v → (∀ i, v i ∈ s) →\n    ¬ (∀ i, D.Adj (v i) (v (i + 1)))\n\n/-- A map to palette names whose fibres all induce acyclic digraphs. -/\ndef CrewDichromaticMonotonicity.Colouring {V : Type*} (D : Digraph V) (α : Type*) :=\n  {f : V → α // ∀ a, CrewDichromaticMonotonicity.AcyclicOn D (f ⁻¹' {a})}\n\n/-- The normalized polynomial with its continuous value at the order-one endpoint. -/\nnoncomputable def CrewDichromaticMonotonicity.normalized (n : ℕ) (p : Polynomial ℝ)\n    (x : ℝ) : ℝ :=\n  if n = 1 ∧ x = 0 then p.derivative.eval 0 else p.eval x / x ^ n\n\n/-- Crew et al., arXiv:2611.13273v1, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (D : Digraph V) (p : Polynomial ℝ),\n    (∀ q : ℕ, p.eval (q.succ : ℝ) =\n      (Nat.card (CrewDichromaticMonotonicity.Colouring D (Fin q.succ)) : ℝ)) →\n    MonotoneOn (CrewDichromaticMonotonicity.normalized (Fintype.card V) p)\n      (Set.Ici ((Fintype.card V : ℝ) - 1))\n",
+    "state": "preparing",
+    "target_digest": "36e7f61a1946af8726e0be12f67a7d4bd9da7a973a87eff9689e9cb5f140ae52"
+  },
+  "target_id": "proposition"
+}
