@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex type can have zero or one element. The statement includes the continuous value at the order-one endpoint and the empty graph.",
+      "clause": "finite-digraph",
+      "conclusion": "The claimed comparison applies to the normalized polynomial of each such D on the ray calculated from its own vertex count.",
+      "definitions": "Digraph packages ordered arcs as an adjacency proposition for each pair of vertices. This represents the arc-set definition in §2.",
+      "dependencies": "Mathlib supplies Digraph and Fintype.card. The target’s threshold casts this cardinality to ℝ before subtracting one.",
+      "hypotheses": "Fintype expresses finite order and decidable equality is available classically for every finite vertex set. There are no connectivity requirements on D.",
+      "nonvacuity": "A finite type with its empty adjacency relation realizes each finite order, with every map to a positive palette a proper colouring.",
+      "quantifiers": "The target ranges over every finite vertex type and every adjacency relation on that type. The order n is its cardinality.",
+      "scope_and_credit": "The finite-digraph scope is from Crew et al., §2 and Conjecture 2. Loops in the Lean model force the zero polynomial, so they add only constant cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one checks a loop and length two checks a pair of opposite arcs. An unused colour has an empty fibre, which is acyclic.",
+      "clause": "proper-colouring",
+      "conclusion": "The subtype consists precisely of all maps whose colour classes contain no directed cycle, so its cardinality counts the proper colourings in §2.",
+      "definitions": "Fin (k + 1) lists distinct cycle vertices via injectivity. The index i + 1 wraps, including the last-to-first arc. A fibre preimage fixes one colour.",
+      "dependencies": "Finite cyclic indexing uses modular Fin addition, and f ⁻¹′ {a} is the set of vertices mapped to palette name a.",
+      "hypotheses": "Every enumerated vertex must lie in the fibre. Function.Injective gives the distinct vertices of a directed cycle, with a singleton allowed for a loop.",
+      "nonvacuity": "On a loopless digraph, an injective assignment is proper because every used fibre is a singleton. With no arcs all assignments are proper.",
+      "quantifiers": "For every palette name and every injective cyclic list of positive length in its fibre, the condition requires at least one missing cyclic arc.",
+      "scope_and_credit": "The properness criterion and digons are defined by Crew et al. in §2. The frozen README explicitly extends the cycle convention to loops.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Palette size one is included. At order zero every positive palette has one empty assignment. A graph with a loop has zero proper colourings.",
+      "clause": "dichromatic-polynomial",
+      "conclusion": "Agreement on infinitely many distinct real inputs forces p to be the polynomial P_D used in the source, yielding its unique normalized function.",
+      "definitions": "Fin q.succ has q.succ named colours. Nat.card counts the finite subtype of proper assignments and the cast gives their count in ℝ.",
+      "dependencies": "The proof candidate uses the recorded eval_dichromaticPolynomial_nat bridge to the upstream polynomial and Polynomial.eq_of_infinite_eval_eq for uniqueness.",
+      "hypotheses": "The polynomial ranges over Polynomial ℝ and is constrained by the proper-colouring counts at all positive integer evaluations.",
+      "nonvacuity": "Section 2 cites existence of the counting polynomial. For the edgeless graph p = X^n satisfies every evaluation hypothesis.",
+      "quantifiers": "For a fixed D the implication assumes the evaluation equality for every q : ℕ. Thus each positive palette size appears once as q.succ.",
+      "scope_and_credit": "The evaluation characterization is the definition in Crew et al., §2, which cites González-Moreno et al. for polynomiality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality a = b and membership at the left endpoint are permitted. At n = 1 the normalized definition supplies the value at zero.",
+      "clause": "closed-ray-monotonicity",
+      "conclusion": "At ordered real inputs the normalized value at a is at most the value at b. Constant ratios satisfy the weak inequality.",
+      "definitions": "Set.Ici ((Fintype.card V : ℝ) - 1) is the closed real ray beginning at n − 1. The normalized function evaluates p and divides by x^n away from the stated endpoint.",
+      "dependencies": "Mathlib supplies MonotoneOn and Set.Ici. The fixed theorem normalizedDichromaticPolynomial_monotoneOn has the same comparison and real domain.",
+      "hypotheses": "The comparison uses the already specified P_D and the input order a ≤ b, with both real inputs at least n − 1.",
+      "nonvacuity": "The ray contains distinct real arguments n − 1 and n at every finite order, and the conjecture includes digraphs with nonconstant ratios such as a digon.",
+      "quantifiers": "MonotoneOn ranges over every pair of real inputs a and b in the ray and asserts the comparison whenever a ≤ b.",
+      "scope_and_credit": "Crew et al. pose this closed-ray statement in §8.1, Conjecture 2. Theorem 7 bounds two integer evaluations. TrureTuring supplies the full Lean theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the ray begins at zero. Positive x uses the quotient, and the branch gives the continuous extension at zero.",
+      "clause": "order-one-endpoint",
+      "conclusion": "In the two singleton cases the ratio extends constantly with value one or zero respectively. The derivative branch gives that value and includes zero in the comparison.",
+      "definitions": "The branch uses p.derivative.eval 0, the value of the polynomial derivative at the removable point for p(x)/x.",
+      "dependencies": "Mathlib supplies Polynomial.derivative. The branch agrees with normalizedDichromaticPolynomial at lines 793–796 of the fixed upstream file.",
+      "hypotheses": "For a singleton vertex set, the count at a positive palette size k is k when loopless and zero with a loop. Uniqueness forces p = X or p = 0.",
+      "nonvacuity": "The singleton with no arcs realizes the nonzero extension at x = 0, where the normalized function gives its value one.",
+      "quantifiers": "The special branch applies exactly at order one and real input zero, for any p satisfying the counting condition at that order.",
+      "scope_and_credit": "The derivative value is explicit in the frozen README and in the TrureTuring definition. The paper states the closed ray in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real lower bound is −1 and x = 0 is included. At zero the exponent-zero power is one, so division is well defined there.",
+      "clause": "empty-digraph",
+      "conclusion": "The ordinary quotient branch is identically one because the denominator is x^0 = 1. It is therefore nondecreasing on the ray beginning at −1.",
+      "definitions": "There is one map from the empty vertex set into any palette, and every fibre is empty. Its counting polynomial is the constant one.",
+      "dependencies": "The argument uses the cardinality of the empty-map subtype, polynomial uniqueness, real subtraction and the exponent-zero rule.",
+      "hypotheses": "Setting n = 0 in the general counting hypothesis gives value one at each positive integer, which fixes the polynomial by uniqueness.",
+      "nonvacuity": "The empty digraph with p = 1 satisfies every positive-palette hypothesis, and its interval contains both negative and nonnegative arguments.",
+      "quantifiers": "The universal finite vertex binder includes the empty type. At that order the function equals one for every real x.",
+      "scope_and_credit": "The empty case is stated in the frozen README and follows from the source counting definition. The fixed upstream theorem includes order zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2292c1d925368df8bdc8d0c0b3280336d8477b324d41c2dddaa0e29fc2d9276",
+  "repository": "lean4human/L4H-20261209-140113-B0CE-crew-et-al-2026-dichromatic-monotonicity",
+  "reviewer_operation": "site-review-Q8TnlvzZinb0BNwPF7pwcV9vQzKej2JIZWfm0RSiXNY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s original statement and assumptions were compared with §2 and Conjecture 2 in §8.1 of arXiv:2611.13273v1. The clauses account for the full finite-digraph domain, directed cycles and proper colour maps, every positive palette evaluation, the real quotient and its closed ray, and the removable and empty-order conventions. Weak monotonicity agrees with the non-strict comparison in §8.1 and permits the constant ratios of acyclic digraphs. The fixed upstream citation establishes this full target direction. The separately numbered Conjecture 1 and the characterization question noted in §7 are distinct source coordinates.",
+  "source_digest": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb",
+  "target_id": "proposition"
+}
