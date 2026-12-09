@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140113-B0CE-crew-et-al-2026-dichromatic-monotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D$ be a finite digraph with $n$ vertices. Its dichromatic polynomial $P_D$ is the unique real polynomial whose value $P_D(k)$, for each positive integer $k$, counts the maps from $V(D)$ to $\\{1,\\ldots,k\\}$ with no monochromatic directed cycle. Prove that $F_D(x)=\\frac{P_D(x)}{x^n}$ is nondecreasing on the real interval $[n-1,\\infty)$.\n\nAt $n=1$ and $x=0$, take the continuous extension $F_D(0)=P_D^\\prime(0)$. For the empty digraph, $F_D$ is identically $1$.",
+          "title": "Dichromatic Monotonicity Conjecture",
+          "value": "For a positive integer palette size $k$, the ratio $P_D(k)/k^n$ is the probability that a uniformly random colouring has no monochromatic directed cycle. The conjecture compares that ratio throughout a closed real interval and implies the comparison at $n-1$ and $n$ in the Dichromatic Shameful Conjecture."
+        },
+        "zh": {
+          "statement": "设 $D$ 是有 $n$ 个顶点的有限有向图。其二色多项式 $P_D$ 是唯一满足以下条件的实系数多项式：对每个正整数 $k$，$P_D(k)$ 等于从 $V(D)$ 到 $\\{1,\\ldots,k\\}$ 且不产生单色有向圈的映射数。证明 $F_D(x)=\\frac{P_D(x)}{x^n}$ 在实区间 $[n-1,\\infty)$ 上单调不减。\n\n当 $n=1$ 且 $x=0$ 时，取连续延拓值 $F_D(0)=P_D^\\prime(0)$。对空有向图，$F_D$ 恒为 $1$。",
+          "title": "二色多项式单调性猜想",
+          "value": "当调色板大小为正整数 $k$ 时，$P_D(k)/k^n$ 是均匀随机着色不产生单色有向圈的概率。猜想将比较推广到整个闭实区间，并蕴含 Dichromatic Shameful Conjecture 中 $n-1$ 与 $n$ 两点的比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lila Crew",
+          "Benjamin Keller",
+          "Katharina Kuehr",
+          "Shao Yuan Lin",
+          "Megan Ixchel Monroy Rodríguez",
+          "Tabitha Williams"
+        ],
+        "locator": "Section 8.1, Conjecture 2 (Dichromatic Monotonicity Conjecture), printed p. 17.",
+        "path": "README.md",
+        "prior_credit": "Crew, Keller, Kuehr, Lin, Monroy Rodríguez, and Williams posed Conjecture 2 in arXiv:2611.13273v1. TrureTuring contributors proved the full weak monotonicity statement in normalizedDichromaticPolynomial_monotoneOn, with the continuous extension at order one.",
+        "revision": "2ea12f77aced983eb79e2d6461529dbd38a50c51",
+        "sha256": "4e3b839dc63d2cf08800210600f47c6e94e14e1c9f6954698e1ac9149b8c5deb"
+      },
+      "state": "preparing",
+      "target_digest": "36e7f61a1946af8726e0be12f67a7d4bd9da7a973a87eff9689e9cb5f140ae52"
+    }
+  }
 }
